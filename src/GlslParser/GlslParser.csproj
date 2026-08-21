@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+        <LangVersion>9.0</LangVersion>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <RootNamespace>GlslParser</RootNamespace>
+        <AssemblyName>GlslParser</AssemblyName>
+        <Version>1.0.0</Version>
+        <PackageId>GlslParser</PackageId>
+        <Description>Standalone GLSL/GLSL ES lexer, preprocessor, parser and syntax tree for shader source, usable on whole files or on embedded regions within a larger document (e.g. a ShaderLab GLSLPROGRAM block).</Description>
+        <Authors>GlslParser contributors</Authors>
+        <PackageLicenseFile>LICENSE</PackageLicenseFile>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageProjectUrl>https://github.com/marek-jelo-jelinek/glsl-parser</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/marek-jelo-jelinek/glsl-parser</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <Copyright>Copyright (c) 2026 Marek Jelínek</Copyright>
+        <PackageTags>glsl;glsles;shader;parser;lexer;ast</PackageTags>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    </PropertyGroup>
+    <ItemGroup>
+        <None Include="../../LICENSE" Pack="true" PackagePath=""/>
+        <None Include="../../README.md" Pack="true" PackagePath=""/>
+    </ItemGroup>
+</Project>
