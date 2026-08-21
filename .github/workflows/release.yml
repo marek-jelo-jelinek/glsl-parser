@@ -34,11 +34,11 @@ jobs:
       - name: Verify tag matches csproj version
         run: |
           TAG_VERSION="${RELEASE_TAG#v}"
-          CSPROJ_VERSION=$(grep -m1 -oE '<Version>[^<]+</Version>' src/GlslParser/GlslParser.csproj | sed -E 's/<Version>(.*)<\/Version>/\1/')
+          CSPROJ_VERSION=$(grep -m1 -oE '<Version>[^<]+</Version>' src/Tesearis.GlslParser/Tesearis.GlslParser.csproj | sed -E 's/<Version>(.*)<\/Version>/\1/')
           echo "Tag version:    $TAG_VERSION"
           echo "csproj version: $CSPROJ_VERSION"
           if [ "$TAG_VERSION" != "$CSPROJ_VERSION" ]; then
-            echo "::error::Tag v$TAG_VERSION does not match <Version>$CSPROJ_VERSION</Version> in GlslParser.csproj"
+            echo "::error::Tag v$TAG_VERSION does not match <Version>$CSPROJ_VERSION</Version> in Tesearis.GlslParser.csproj"
             exit 1
           fi
 
@@ -50,26 +50,26 @@ jobs:
             9.0.x
 
       - name: Restore
-        run: dotnet restore GlslParser.slnx
+        run: dotnet restore Tesearis.GlslParser.slnx
 
       - name: Build (Release)
-        run: dotnet build GlslParser.slnx -c Release --no-restore
+        run: dotnet build Tesearis.GlslParser.slnx -c Release --no-restore
 
       - name: Test (Release)
-        run: dotnet test GlslParser.slnx -c Release --no-build --verbosity normal
+        run: dotnet test Tesearis.GlslParser.slnx -c Release --no-build --verbosity normal
 
       - name: Pack
-        run: dotnet pack src/GlslParser/GlslParser.csproj -c Release -o artifacts
+        run: dotnet pack src/Tesearis.GlslParser/Tesearis.GlslParser.csproj -c Release -o artifacts
 
       - name: Package raw binaries
         run: |
           VERSION="${RELEASE_TAG#v}"
           STAGE="artifacts/binaries-stage"
           mkdir -p "$STAGE/netstandard2.0" "$STAGE/net8.0"
-          cp src/GlslParser/bin/Release/netstandard2.0/GlslParser.dll src/GlslParser/bin/Release/netstandard2.0/GlslParser.pdb "$STAGE/netstandard2.0/"
-          cp src/GlslParser/bin/Release/net8.0/GlslParser.dll src/GlslParser/bin/Release/net8.0/GlslParser.pdb "$STAGE/net8.0/"
+          cp src/Tesearis.GlslParser/bin/Release/netstandard2.0/Tesearis.GlslParser.dll src/Tesearis.GlslParser/bin/Release/netstandard2.0/Tesearis.GlslParser.pdb "$STAGE/netstandard2.0/"
+          cp src/Tesearis.GlslParser/bin/Release/net8.0/Tesearis.GlslParser.dll src/Tesearis.GlslParser/bin/Release/net8.0/Tesearis.GlslParser.pdb "$STAGE/net8.0/"
           cp LICENSE README.md "$STAGE/"
-          (cd "$STAGE" && zip -r "../GlslParser-v${VERSION}-binaries.zip" .)
+          (cd "$STAGE" && zip -r "../Tesearis.GlslParser-v${VERSION}-binaries.zip" .)
 
       - name: Extract changelog section
         run: |

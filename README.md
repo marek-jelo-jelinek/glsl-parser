@@ -1,8 +1,8 @@
-# GlslParser
+# Tesearis.GlslParser
 
 Standalone GLSL/GLSL ES lexer, preprocessor and syntax tree for shader source.
 
-`GlslParser` parses GLSL source — either a whole standalone file or a region embedded inside a document (e.g. a
+`Tesearis.GlslParser` parses GLSL source — either a whole standalone file or a region embedded inside a document (e.g. a
 ShaderLab `GLSLPROGRAM`/`GLSLINCLUDE` block) — into an immutable, strongly-typed AST for static analysis and
 diagnostics tooling. It's a genuinely independent implementation with no runtime dependencies at all, so it stays
 consumable entirely on its own.
@@ -42,8 +42,8 @@ version-gated.
 ### Parsing a standalone file
 
 ```csharp
-using GlslParser.Parsing;
-using GlslParser.Syntax;
+using Tesearis.GlslParser.Parsing;
+using Tesearis.GlslParser.Syntax;
 
 GlslParseResult result = Glsl.Parse(sourceText, "shader.glsl");
 
@@ -113,7 +113,7 @@ string dump = GlslTreeDumper.Dump(result.Root, result.Source);
 ### Diagnostics
 
 ```csharp
-using GlslParser.Diagnostics;
+using Tesearis.GlslParser.Diagnostics;
 
 foreach (Diagnostic diagnostic in result.Diagnostics)
 {
@@ -129,11 +129,11 @@ tokenizing without parsing, or running the preprocessor over one file's tokens b
 different, already-expanded token stream:
 
 ```csharp
-using GlslParser.Diagnostics;
-using GlslParser.Lexing;
-using GlslParser.Parsing;
-using GlslParser.Preprocessing;
-using GlslParser.Text;
+using Tesearis.GlslParser.Diagnostics;
+using Tesearis.GlslParser.Lexing;
+using Tesearis.GlslParser.Parsing;
+using Tesearis.GlslParser.Preprocessing;
+using Tesearis.GlslParser.Text;
 
 var source = new SourceText(sourceText, "shader.glsl");
 var diagnostics = new DiagnosticSink(source);
@@ -164,8 +164,8 @@ only when you need to intercept or reuse an intermediate step.
 ## Building & testing
 
 ```
-dotnet build GlslParser.slnx
-dotnet test GlslParser.slnx
+dotnet build Tesearis.GlslParser.slnx
+dotnet test Tesearis.GlslParser.slnx
 ```
 
 ## License

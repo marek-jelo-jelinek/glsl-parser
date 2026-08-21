@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/GlslParser/GlslParser.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/GlslParser.Tests/GlslParser.Tests.csproj" />
-  </Folder>
-</Solution>

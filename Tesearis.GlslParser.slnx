@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Tesearis.GlslParser/Tesearis.GlslParser.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Tesearis.GlslParser.Tests/Tesearis.GlslParser.Tests.csproj" />
+  </Folder>
+</Solution>

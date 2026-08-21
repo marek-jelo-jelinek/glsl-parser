@@ -25,10 +25,10 @@ jobs:
             9.0.x
 
       - name: Restore
-        run: dotnet restore GlslParser.slnx
+        run: dotnet restore Tesearis.GlslParser.slnx
 
       - name: Build (Release)
-        run: dotnet build GlslParser.slnx -c Release --no-restore
+        run: dotnet build Tesearis.GlslParser.slnx -c Release --no-restore
 
       - name: Test (Release)
-        run: dotnet test GlslParser.slnx -c Release --no-build --verbosity normal
+        run: dotnet test Tesearis.GlslParser.slnx -c Release --no-build --verbosity normal
