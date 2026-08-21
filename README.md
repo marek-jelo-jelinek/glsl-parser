@@ -7,13 +7,6 @@ ShaderLab `GLSLPROGRAM`/`GLSLINCLUDE` block) — into an immutable, strongly-typ
 diagnostics tooling. It's a genuinely independent implementation with no runtime dependencies at all, so it stays
 consumable entirely on its own.
 
-## Target language
-
-GLSL ES 1.00 and GLSL ES 3.00, plus a compatible desktop GLSL ~1.20/1.50 subset — the versions commonly targeted by
-embedded `GLSLPROGRAM`/`GLSLINCLUDE`-style ShaderLab blocks. This is modeled as a plain superset with no
-dialect gating: every keyword/construct from any of those profiles is accepted uniformly, rather than being
-version-gated.
-
 ## Features
 
 - **Zero dependencies**: no runtime dependencies at all.
@@ -120,46 +113,6 @@ foreach (Diagnostic diagnostic in result.Diagnostics)
     Console.WriteLine(diagnostic); // "shader.glsl(3,10): error GL0203: ..."
 }
 ```
-
-## Advanced: the parsing pipeline
-
-`Glsl.Parse`/`Glsl.ParseEmbedded` are the entry points almost every consumer wants, but the three
-stages behind them are public too, for callers who need to drive the pipeline directly — e.g.
-tokenizing without parsing, or running the preprocessor over one file's tokens before parsing a
-different, already-expanded token stream:
-
-```csharp
-using Tesearis.GlslParser.Diagnostics;
-using Tesearis.GlslParser.Lexing;
-using Tesearis.GlslParser.Parsing;
-using Tesearis.GlslParser.Preprocessing;
-using Tesearis.GlslParser.Text;
-
-var source = new SourceText(sourceText, "shader.glsl");
-var diagnostics = new DiagnosticSink(source);
-
-var tokens = new Lexer(source, diagnostics).Tokenize();
-
-var preprocessor = new Preprocessor(source, diagnostics);
-tokens = preprocessor.Process(tokens);
-// preprocessor.Includes / .Pragmas / .Version / .Extensions are now populated.
-
-var parser = new Parser(source, tokens, diagnostics);
-var unit = parser.ParseCompilationUnit(preprocessor.Pragmas, preprocessor.Version, preprocessor.Extensions);
-```
-
-- `Lexer.Tokenize()` turns source text into a flat `List<Token>`.
-- `Preprocessor.Process(tokens)` applies macro expansion and conditional compilation, returning a
-  transformed token list with directives stripped and dead branches dropped.
-- `Parser.ParseCompilationUnit(...)` runs the declaration/statement grammar over a token list.
-- `Token` is a mutable struct (`Kind`, `Span`, `ValueSpan`, `IntegerValue`, `FloatValue`, etc.) —
-  it's a lexer/parser implementation detail exposed for this advanced use, so treat it with normal
-  struct-copy-semantics care rather than reference semantics.
-- `GlslKeywords` classifies identifier-shaped lexemes (`IsKeyword`, `IsTypeKeyword`,
-  `IsQualifierKeyword`, and friends) — useful if you're walking a raw token list yourself.
-
-`Glsl.Parse` is exactly this pipeline wired together, so reach for the pipeline stages directly
-only when you need to intercept or reuse an intermediate step.
 
 ## Building & testing
 
